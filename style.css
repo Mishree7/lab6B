@@ -1,0 +1,138 @@
+* {
+    box-sizing: border-box;
+    }
+    
+    body {
+    font-family: 'Segoe UI', sans-serif;
+    margin: 0;
+    background: #f0f0f0;
+    text-align: center;
+    }
+    
+    h2 {
+    padding: 20px;
+    margin: 0;
+    }
+    
+    .gallery-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+    padding: 20px;
+    }
+    
+    .gallery-item {
+    flex: 1 1 calc(25% - 32px);
+    max-width: calc(25% - 32px);
+    min-width: 220px;
+    overflow: hidden;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    transition: transform 0.3s;
+    cursor: pointer;
+    position: relative;
+    background: white;
+    }
+    
+    .gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+    }
+    
+    .gallery-item:hover img {
+    transform: scale(1.1);
+    }
+    
+    /* Modal */
+    .modal {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.9);
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    z-index: 999;
+    padding: 20px;
+    }
+    
+    .modal-content {
+    width: 100%;
+    max-width: 800px;
+    }
+    
+    .modal img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    }
+    .caption {
+    color: #fff;
+    margin-top: 15px;
+    font-size: 1.1rem;
+    }
+    
+    .close, .prev, .next {
+    position: absolute;
+    color: white;
+    font-size: 40px;
+    padding: 10px;
+    cursor: pointer;
+    user-select: none;
+    z-index: 1000;
+    }
+    
+    .close {
+    top: 20px;
+    right: 30px;
+    }
+    .prev {
+    top: 50%;
+    left: 20px;
+    transform: translateY(-50%);
+    }
+    
+    .next {
+    top: 50%;
+    right: 20px;
+    transform: translateY(-50%);
+    }
+    
+    .close:hover, .prev:hover, .next:hover {
+    color: #ccc;
+    }
+    
+    /* Responsive Breakpoints */
+    @media (max-width: 1024px) {
+    .gallery-item {
+    flex: 1 1 calc(33.33% - 32px); /* 3 columns */
+    max-width: calc(33.33% - 32px);
+    }
+    }
+    
+    @media (max-width: 768px) {
+    .gallery-item {
+    flex: 1 1 calc(50% - 32px); /* 2 columns */
+    max-width: calc(50% - 32px);
+    }
+    }
+    
+    @media (max-width: 480px) {
+    .gallery-item {
+    flex: 1 1 100%;
+    max-width: 100%;
+    }
+    
+    .close, .prev, .next {
+    font-size: 32px;
+    }
+    
+    .caption {
+    font-size: 1rem;
+    }
+    }
